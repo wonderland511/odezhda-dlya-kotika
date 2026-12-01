@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Одежда для котика по меркам</title>
+<style>
+:root{
+  --bg:#0b0b0f; --bg2:#141419; --card:#17171d; --line:rgba(255,255,255,.09);
+  --text:#f5f5f7; --muted:#a1a1aa; --accent:#ff8a5c; --accent2:#f26b3a;
+  --good:#4ade80; --good2:#86efac; --warn:#fbbf24; --bad:#f87171; --chip:#20202a; --shadow:0 20px 50px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f5f5f7; --bg2:#ffffff; --card:#ffffff; --line:rgba(0,0,0,.08);
+    --text:#1d1d1f; --muted:#6e6e73; --accent:#d4541f; --accent2:#c2410c;
+    --good:#15803d; --good2:#3f8f5a; --warn:#b45309; --bad:#b91c1c; --chip:#f0ede9; --shadow:0 18px 40px rgba(60,30,20,.10); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@keyframes fadeInUp{ from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+.reveal{ animation:fadeInUp .55s ease-out both; }
+.reveal.d1{animation-delay:.08s}.reveal.d2{animation-delay:.16s}.reveal.d3{animation-delay:.24s}
+@media (prefers-reduced-motion: reduce){ .reveal{ animation:none; opacity:1; transform:none; } html{scroll-behavior:auto} }
+
+header.hero{padding:56px 0 24px}
+.herogrid>*,.grid2>*,.how>*{min-width:0}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:36px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:600;font-size:15px;letter-spacing:.02em;margin:0 0 10px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px;font-weight:700}
+h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+h3{font-size:21px;letter-spacing:-.01em;margin:0;line-height:1.25}
+.lead{color:var(--muted);font-size:19px;max-width:640px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:15px}
+.chips b{font-weight:700}
+.mycat{position:relative;margin:0}
+.mycat img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:28px;box-shadow:var(--shadow);display:block;cursor:zoom-in}
+.mycat figcaption{position:absolute;left:14px;bottom:14px;background:rgba(15,15,20,.72);color:#fff;font-size:14px;
+  border-radius:999px;padding:7px 13px;backdrop-filter:blur(8px)}
+
+section{padding:30px 0}
+.sub-h{margin:0 0 22px;max-width:760px}
+.count{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 9px;border-radius:999px;background:var(--chip);
+  border:1px solid var(--line);font-size:17px;color:var(--muted);vertical-align:middle;margin-left:6px;letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.verdict{padding:26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.verdict p{margin:8px 0 0;color:var(--muted)}
+.verdict strong{color:var(--text)}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  border-radius:999px;padding:5px 11px;background:var(--chip);color:var(--text);border:1px solid var(--line)}
+.badge.best{background:var(--accent2);color:#fff;border-color:transparent}
+.badge.price{background:#2563eb;color:#fff;border-color:transparent}
+.v-ok{color:var(--good)!important}.v-ok2{color:var(--good2)!important}.v-warn{color:var(--warn)!important}.v-bad{color:var(--bad)!important}
+.badge.v-ok,.badge.v-ok2,.badge.v-warn,.badge.v-bad{background:transparent}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;
+  background:var(--accent2);color:#fff;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;
+  transition:background .2s}
+.btn:hover{background:var(--accent)}
+.btn:focus-visible,.cbtn:focus-visible,.track button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.ghost:hover{background:rgba(255,138,92,.12)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.product{overflow:hidden;display:flex;flex-direction:column}
+.product .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:13px;flex:1}
+.rank{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .usd{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.price .rub{color:var(--muted);font-size:15px}
+.sizebox{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sizebox .lbl{color:var(--muted);font-size:14px;width:100%}
+.sizebox .sz{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.sizebox .sizenote{color:var(--muted);font-size:14.5px}
+.sizebox .dims{width:100%;font-size:15px}
+.why{margin:0;font-size:15.5px;color:var(--muted)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
+.facts li{display:flex;gap:10px}
+.facts .k{color:var(--muted);min-width:132px;flex:0 0 auto}
+.stars{color:#f5b301}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}
+.pc ul{margin:6px 0 0;padding-left:18px}
+.pc li{margin:3px 0}
+.pc .plus b{color:var(--good)} .pc .minus b{color:var(--warn)}
+.product .btn{margin-top:auto}
+
+/* Карусель */
+.carousel{position:relative;background:#fff}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1/1}
+.track::-webkit-scrollbar{display:none}
+.track button{flex:0 0 100%;scroll-snap-align:center;border:0;padding:0;margin:0;background:#fff;cursor:zoom-in}
+.track img{width:100%;height:100%;object-fit:contain;display:block}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;
+  background:rgba(20,20,25,.62);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.cbtn.prev{left:10px}.cbtn.next{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots span{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.22)}
+.dots span.on{background:rgba(0,0,0,.65)}
+.zoomhint{position:absolute;top:10px;right:10px;background:rgba(20,20,25,.62);color:#fff;font-size:12px;border-radius:999px;padding:4px 10px;pointer-events:none}
+
+/* Как подбирала */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how .card{padding:22px}
+.how .num{font-size:15px;font-weight:700;color:var(--accent)}
+.how h3{margin:6px 0 8px;font-size:19px}
+.how p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* Таблица */
+.tablehead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.tablehead h2{margin:0}
+.sticker{flex:0 0 auto;width:118px;height:118px;border-radius:50%;object-fit:cover;
+  border:4px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.35);transform:rotate(-7deg)}
+.tablewrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--bg2);font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+tbody tr:last-child td{border-bottom:0}
+td a{text-decoration:none}
+td a:hover{text-decoration:underline}
+td .sub{display:block;color:var(--muted);font-size:13px}
+td.dimcell{font-size:14px;color:var(--muted)}
+.pill{font-weight:700;white-space:nowrap}
+
+.note{padding:22px 24px}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+.muted{color:var(--muted)}
+footer{padding:26px 0 70px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 8px}
+
+/* Лайтбокс */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:10px;background:#fff}
+.lb .x,.lb .lp,.lb .ln{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;width:56px;height:56px;border-radius:50%;font-size:28px;cursor:pointer}
+.lb .x{top:18px;right:18px}.lb .lp{left:18px;top:50%;transform:translateY(-50%)}.lb .ln{right:18px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#ddd;font-size:15px}
+
+@media (max-width:860px){
+  .herogrid{grid-template-columns:minmax(0,1fr)}
+  .mycat{max-width:380px}
+  .grid2,.how{grid-template-columns:minmax(0,1fr)}
+  .verdict{grid-template-columns:1fr}
+  .verdict .btn{width:100%}
+  header.hero{padding-top:40px}
+  .sticker{width:92px;height:92px}
+}
+@media (max-width:520px){
+  .pc{grid-template-columns:1fr}
+  .facts .k{min-width:112px}
+  .price .usd{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <p class="eyebrow reveal">Подборка по меркам · Wildberries</p>
+      <h1 class="reveal d1">Одежда для котика</h1>
+      <p class="lead reveal d2">Проверила 13 вещей из вашего списка по таблицам размеров продавцов. Для каждой указан подходящий размер и почему именно он. Цены в долларах по курсу ЦБ РФ, в рублях для сравнения. Фото в каруселях можно увеличить.</p>
+      <ul class="chips reveal d3">
+        <li>Шея <b>25 см</b></li>
+        <li>Грудь <b>33 см</b></li>
+        <li>Спинка <b>33 см</b></li>
+        <li>Подходят хорошо: <b>5</b></li>
+        <li>Короче спинки: <b>5</b></li>
+      </ul>
+    </div>
+    <figure class="mycat reveal d2">
+      <img src="img/my-cat.jpg" alt="Котик в красной шапочке с оленьими рожками" data-lb>
+      <figcaption>Для кого подборка</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="card verdict reveal">
+      <div>
+        <span class="badge best">★ Лучший выбор</span>
+        <h2 style="margin-top:12px">UKI AIKO, свитер с капюшоном «Звёзды»</h2>
+        <p>Тёплый свитер, у которого подходят <strong>все три мерки</strong>. Берите размер <strong>«31 см по спинке»</strong>. Горло 28 см и грудь 36 см на 3 см больше мерок котика: такой запас и нужен. Спинка 31 см, почти как у котика. Оценка 4,9 по 1 288 отзывам. Стоит <strong>$7,34</strong> (605 ₽).</p>
+      </div>
+      <a class="btn" href="https://www.wildberries.ru/catalog/267029047/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="reveal">Как подбирала размер</h2>
+    <div class="how">
+      <div class="card reveal d1">
+        <span class="num">1</span>
+        <h3>Главное — грудь</h3>
+        <p>Обхват груди решает, наденется ли вещь. Если продавец указывает мерки питомца (например, «грудь 31–34»), 33 см должны попасть в диапазон.</p>
+      </div>
+      <div class="card reveal d2">
+        <span class="num">2</span>
+        <h3>Запас 1–3 см</h3>
+        <p>Если указаны мерки самой вещи, продавцы советуют прибавить к меркам 1–3 см. Значит, нужна грудь вещи от 35 см и горло от 26–27 см.</p>
+      </div>
+      <div class="card reveal d3">
+        <span class="num">3</span>
+        <h3>Спинка 33 см — длинная</h3>
+        <p>В этой подборке у размеров, подходящих по груди, спинка чаще всего 24–31 см. Свитер или футболка просто закончатся раньше хвоста. Для комбинезона с четырьмя лапами длина важнее: иначе тянет задние лапы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g-fit"><div class="wrap"><h2 class="reveal">Сядут хорошо <span class="count">5</span></h2><p class="muted reveal sub-h">Грудь, шея и спинка близки к меркам котика.</p><div class="grid2">
+<article class="card product reveal d1" id="hood">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/hood-1.jpg" alt="Шпиц в синем свитере со звёздами и капюшоном" loading="eager" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/hood-2.jpg" alt="Таблица размеров UKI AIKO" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/hood-3.jpg" alt="Изнанка и лямки для лап" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/hood-4.jpg" alt="Свитер со звёздами, вид сверху" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/hood-5.jpg" alt="Свитер с капюшоном и помпоном" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/hood-6.jpg" alt="Свитер со звёздами целиком" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok">✓ Подойдёт</span><span class="badge best">★ Лучший выбор</span></div>
+    <h3>UKI AIKO, свитер с капюшоном «Звёзды»</h3>
+    <div class="price"><span class="usd">$7,34</span><span class="rub">605 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">«31 см по спинке»</span> <span class="sizenote">(в таблице продавца — размер 12)</span><span class="dims">шея 28 · грудь 36 · спинка 31 см</span></div>
+    <p class="why">Продавец советует прибавить к меркам 1–2 см. Нужно горло от 26–27 см и грудь от 34–35 см. У этого размера горло 28, грудь 36, спинка 31 см. Подходят все три мерки.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 4,9 · 1 288 оценок</span></li>
+      <li><span class="k">Цвет</span><span>тёмно-синий со звёздами</span></li>
+      <li><span class="k">Материал</span><span>акрил 100%</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$7,11 (586 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Подходят шея, грудь и спинка</li><li>Капюшон с помпоном</li><li>Недорого, много отзывов</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Акрил, а не натуральная шерсть</li><li>На фото в основном собаки</li></ul></div></div>
+    <a class="btn" href="https://www.wildberries.ru/catalog/267029047/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d2" id="alfa">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/alfa-1.jpg" alt="Сфинкс в зелёной футболке с Гринчем" loading="eager" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-2.jpg" alt="Сфинкс в футболке, вид сбоку" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-3.jpg" alt="Принт Merry Christmas с Гринчем" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-4.jpg" alt="Крой кимоно, проймы с красной резинкой" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-5.jpg" alt="Мягкие резинки и ярлык" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-6.jpg" alt="Хлопковая ткань крупным планом" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-7.jpg" alt="Чихуахуа в футболке на снегу" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/alfa-8.jpg" alt="Таблица размеров ALFAKOT" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok">✓ Подойдёт</span><span class="badge soft">Больше всего отзывов</span></div>
+    <h3>ALFAKOT, футболка «Гринч»</h3>
+    <div class="price"><span class="usd">$8,58</span><span class="rub">707 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">S</span> <span class="sizenote">(или M, если хотите свободнее)</span><span class="dims">шея 26 · живот 34 · длина 32 см (у M: 28 · 38 · 34)</span></div>
+    <p class="why">Таблица дана по меркам кошки (рисунок с замером на сфинксе), допуск ±1 см. Под шею 25 и спинку 33 см подходит S. Обхват груди 33 см меньше живота 34 у S. Футболку шили для сфинксов, она сидит плотно. Если котик пушистый, возьмите M.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · 9 805 оценок</span></li>
+      <li><span class="k">Цвет</span><span>зелёный с красной окантовкой</span></li>
+      <li><span class="k">Материал</span><span>хлопок, эластан</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$8,32 (685 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Сшита именно для кошек</li><li>Оценка 5,0 при 9 805 оценках</li><li>Хлопок, лёгкая, без застёжек</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Плотная посадка для сфинксов</li><li>Это футболка, она не греет</li></ul></div></div>
+    <a class="btn" href="https://www.wildberries.ru/catalog/190008534/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d3" id="milo">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/milo-1.jpg" alt="Кошка в голубом комбинезоне-дракончике" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-2.jpg" alt="Шпиц в комбинезоне" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-3.jpg" alt="Чихуахуа в комбинезоне" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-4.jpg" alt="Бишон в комбинезоне" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-5.jpg" alt="Флис с пятнами крупным планом" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-6.jpg" alt="Манжета крупным планом" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-7.jpg" alt="Сфинкс в комбинезоне" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-8.jpg" alt="Котёнок в комбинезоне" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/milo-9.jpg" alt="Таблица размеров MiloPets" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok">✓ Подойдёт</span><span class="badge soft">Тёплый флис</span></div>
+    <h3>MiloPets, комбинезон-дракончик</h3>
+    <div class="price"><span class="usd">$11,47</span><span class="rub">945 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">M</span><span class="dims">грудь 40 · спинка 30 см</span></div>
+    <p class="why">Продавец советует прибавить к меркам 2–3 см, значит грудь нужна от 35–36 см. У S грудь 35 см, это впритык, а спинка всего 25 см. Для комбинезона с четырьмя лапами это коротко. У M грудь 40 и спинка 30 см, это ближе всего.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 4,7 · 3 332 оценки</span></li>
+      <li><span class="k">Цвет</span><span>голубой с фиолетовыми пятнами</span></li>
+      <li><span class="k">Материал</span><span>флис, кнопки на животе</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$11,12 (916 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>На фото кошки: сфинкс, котёнок, кот</li><li>Мягкий тёплый флис</li><li>Застёжка на кнопках</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Не все кошки терпят комбинезон с лапами</li><li>Обхват шеи в таблице не указан</li></ul></div></div>
+    <a class="btn" href="https://www.wildberries.ru/catalog/286466776/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d1" id="tpets">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/tpets-1.jpg" alt="Сфинкс в молочной вязаной кофте" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/tpets-2.jpg" alt="Собака в кофте, вид спереди" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/tpets-3.jpg" alt="Собака в молочной кофте сидит" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/tpets-4.jpg" alt="Кофта с косами целиком" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/tpets-5.jpg" alt="Ворот, манжеты и вязка" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/tpets-6.jpg" alt="Другие цвета этой кофты" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/tpets-7.jpg" alt="Таблица размеров T-Pets" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok">✓ Подойдёт</span><span class="badge soft">Грудь точно в диапазоне</span></div>
+    <h3>T-Pets, вязаная кофта с косами</h3>
+    <div class="price"><span class="usd">$5,88</span><span class="rub">484 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">M</span><span class="dims">мерки питомца: грудь 31–34 · спинка 30 см</span></div>
+    <p class="why">В таблице указаны мерки питомца, а не изделия, и обхват груди продавец называет главным. Грудь 33 см попадает в размер M (31–34). Спинка у M 30 см.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · всего 1 оценка</span></li>
+      <li><span class="k">Цвет</span><span>молочный</span></li>
+      <li><span class="k">Материал</span><span>вязка косами (состав не указан)</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$5,69 (469 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Грудь попадает в середину M</li><li>На фото сфинкс в этой кофте</li><li>Недорого</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Всего 1 оценка</li><li>Состав не указан</li><li>Обхват шеи не указан</li></ul></div></div>
+    <a class="btn" href="https://www.wildberries.ru/catalog/2263622302/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d2" id="bee">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/bee-1.jpg" alt="Белая кошка в толстовке-пчёлке" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-2.jpg" alt="Кошка в толстовке-пчёлке на траве" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-3.jpg" alt="Кошка в пчёлке, крупно" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-4.jpg" alt="Корги в толстовке-пчёлке" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-5.jpg" alt="Толстовка-пчёлка, вид сзади" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-6.jpg" alt="Толстовка-пчёлка целиком" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-7.jpg" alt="Бишон в толстовке-пчёлке" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/bee-8.jpg" alt="Таблица размеров толстовки" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok">✓ Подойдёт</span><span class="badge price">$ Самая дешёвая</span></div>
+    <h3>Толстовка-пчёлка с капюшоном</h3>
+    <div class="price"><span class="usd">$3,73</span><span class="rub">307 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">M</span> <span class="sizenote">(других размеров сейчас нет)</span><span class="dims">грудь 40 · спинка 30 см · вес питомца 2,5–3 кг</span></div>
+    <p class="why">Продавец советует брать размер на 2 см больше мерок, то есть грудь от 35 см. У M грудь 40 см, спинка 30 см. Вес в таблице 2,5–3 кг. Если котик тяжелее, смотрите на грудь: это главная мерка.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 4,9 · 16 оценок</span></li>
+      <li><span class="k">Цвет</span><span>жёлтый с чёрными полосками</span></li>
+      <li><span class="k">Материал</span><span>полиэстер (по описанию)</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$3,61 (297 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Самая дешёвая</li><li>Смешной капюшон с усиками</li><li>На фото кошки</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Есть только размер M</li><li>Таблица в машинном переводе</li></ul></div></div>
+    <a class="btn" href="https://www.wildberries.ru/catalog/1192482414/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article></div></div></section>
+<section id="g-short"><div class="wrap"><h2 class="reveal">Подойдут по груди, но короче <span class="count">5</span></h2><p class="muted reveal sub-h">По груди подходят, но спинка на 5–9 см короче, чем у котика. Для свитера и футболки это не страшно: они просто закончатся раньше хвоста.</p><div class="grid2">
+<article class="card product reveal d3" id="pgrey">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/pgrey-1.jpg" alt="Собака в сером кардигане с красным сердцем" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-2.jpg" alt="Собака в кардигане на кровати" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-3.jpg" alt="Кардиган, вид сзади" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-4.jpg" alt="Кардиган, застёжка на пуговицы" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-5.jpg" alt="Пудель в сером кардигане" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-6.jpg" alt="Пудель в кардигане спереди" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-7.jpg" alt="Нашивка-сердце крупно" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pgrey-8.jpg" alt="Собака в кардигане лежит" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok2">✓ По груди, короче спинки</span><span class="badge soft">5,0 при 557 оценках</span></div>
+    <h3>Pawsy, кардиган с сердцем</h3>
+    <div class="price"><span class="usd">$15,45</span><span class="rub">1 273 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">S</span><span class="dims">грудь 39 · спинка 28 см</span></div>
+    <p class="why">У XS грудь 33 см, это ровно мерка котика, без запаса, и будет тесно. У S грудь 39 см, но спинка 28 см, на 5 см короче спинки котика.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · 557 оценок</span></li>
+      <li><span class="k">Цвет</span><span>серый, красное сердце</span></li>
+      <li><span class="k">Материал</span><span>трикотаж, хлопок, пуговицы</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$14,98 (1 234 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Высокая оценка</li><li>Застёгивается на пуговицы, легко надеть</li><li>Красивые живые фото</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Спинка короче на 5 см</li><li>Самый дорогой в подборке</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/370246479/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d1" id="ppeng">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/ppeng-1.jpg" alt="Собака в голубом свитере с пингвином" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/ppeng-2.jpg" alt="Пингвин на спине крупно" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/ppeng-3.jpg" alt="Собака в свитере, вид спереди" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/ppeng-4.jpg" alt="Собака в свитере лежит" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/ppeng-5.jpg" alt="Собака в свитере сидит" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/ppeng-6.jpg" alt="Свитер с пингвином сбоку" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok2">✓ По груди, короче спинки</span></div>
+    <h3>Pawsy, свитер с пингвином</h3>
+    <div class="price"><span class="usd">$13,26</span><span class="rub">1 092 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">M</span> <span class="sizenote">(L, если хотите длиннее)</span><span class="dims">грудь 36 · спинка 25 см (у L: 43 · 29)</span></div>
+    <p class="why">С запасом 2–3 см подходит грудь 36 см у M. Спинка у M 25 см, на 8 см короче спинки котика. У L спинка длиннее, 29 см, но грудь 43 см, то есть на 10 см свободнее.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · 2 оценки</span></li>
+      <li><span class="k">Цвет</span><span>голубой</span></li>
+      <li><span class="k">Материал</span><span>трикотаж, хлопок</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$12,86 (1 059 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Милый пингвин на спине</li><li>Мягкая вязка</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Короткий, спинка 25 см</li><li>Всего 2 оценки</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/1941215032/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d2" id="pjam">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/pjam-1.jpg" alt="Собака в зелёном свитере JAM, вид сзади" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pjam-2.jpg" alt="Собака в зелёном свитере спереди" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pjam-3.jpg" alt="Нашивка JAM на спине" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pjam-4.jpg" alt="Собака в зелёном свитере" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pjam-5.jpg" alt="Свитер JAM, вид сзади" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/pjam-6.jpg" alt="Собака в свитере на пуфе" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok2">✓ По груди, короче спинки</span></div>
+    <h3>Pawsy, свитер «JAM»</h3>
+    <div class="price"><span class="usd">$13,67</span><span class="rub">1 126 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">M</span> <span class="sizenote">(L, если хотите длиннее)</span><span class="dims">грудь 36 · спинка 25 см (у L: 43 · 29)</span></div>
+    <p class="why">Сетка та же, что у свитера с пингвином. У M грудь 36 см, это нужный запас, но спинка 25 см, на 8 см короче.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · 1 оценка</span></li>
+      <li><span class="k">Цвет</span><span>зелёный</span></li>
+      <li><span class="k">Материал</span><span>трикотаж, хлопок</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$13,26 (1 092 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Нашивка-баночка варенья</li><li>Мягкая вязка</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Короткий, спинка 25 см</li><li>Всего 1 оценка</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/1941215031/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d3" id="lion">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/lion-1.jpg" alt="Собака в белой футболке «Шерстяной ребёнок»" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/lion-2.jpg" alt="Футболка, лицевая сторона" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/lion-3.jpg" alt="Футболка, изнанка" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/lion-4.jpg" alt="Собака в футболке сбоку" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/lion-5.jpg" alt="Футболка защищает шерсть" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/lion-6.jpg" alt="Состав ткани" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/lion-7.jpg" alt="Таблица размеров LionPets" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok2">✓ По груди, короче спинки</span></div>
+    <h3>LionPets, футболка «Шерстяной ребёнок»</h3>
+    <div class="price"><span class="usd">$15,01</span><span class="rub">1 236 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">S</span> <span class="sizenote">(M нет в наличии)</span><span class="dims">мерки питомца: грудь 32–40 · шея 30 · спинка 24 см</span></div>
+    <p class="why">Таблица дана по меркам питомца. Грудь 33 см попадает и в XS (30–36), и в S (32–40). S длиннее: спинка 24 см, у XS 20 см. Горло у S 30 см, свободно для шеи 25 см.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 4,8 · 27 оценок</span></li>
+      <li><span class="k">Цвет</span><span>айвори</span></li>
+      <li><span class="k">Материал</span><span>хлопок 95%, полиэстер 5%</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$14,54 (1 198 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Хлопок, мягкая и лёгкая</li><li>Смешная надпись</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Короткая, спинка 24 см</li><li>Не греет</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/1008419808/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d1" id="xmas">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/xmas-1.jpg" alt="Шпиц в рождественском свитере с оленями" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/xmas-2.jpg" alt="Пудель в свитере" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/xmas-3.jpg" alt="Свитер на манекене" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/xmas-4.jpg" alt="Узор с оленями крупно" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/xmas-5.jpg" alt="Высокий ворот" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/xmas-6.jpg" alt="Свитер, вид снизу" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/xmas-7.jpg" alt="Таблица размеров" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-ok2">✓ По груди, короче спинки</span></div>
+    <h3>Рождественский свитер с оленями</h3>
+    <div class="price"><span class="usd">$9,59</span><span class="rub">790 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">M</span><span class="dims">мерки питомца: грудь 31–35 · спинка 20–25 см</span></div>
+    <p class="why">Таблицы продавца расходятся. На картинке у M грудь 31–35 см, а в карточке WB размер S указан для груди 30–33 см. Берите M: так свитер точно не будет тесным. Спинка у M 20–25 см, свитер будет короче спинки котика.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · 5 оценок</span></li>
+      <li><span class="k">Цвет</span><span>бордовый с серым</span></li>
+      <li><span class="k">Материал</span><span>трикотаж</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$9,30 (766 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Новогодний узор с оленями</li><li>Высокий ворот</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Короткий</li><li>Таблицы размеров противоречат друг другу</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/1541461258/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article></div></div></section>
+<section id="g-risk"><div class="wrap"><h2 class="reveal">С оговорками <span class="count">2</span></h2><p class="muted reveal sub-h">Одна из мерок не подходит. Перед покупкой прочитайте пояснение.</p><div class="grid2">
+<article class="card product reveal d2" id="arny">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/arny-1.jpg" alt="Кошка и шпиц в комбинезонах-оленях" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/arny-2.jpg" alt="Таблица размеров Arnydog" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/arny-3.jpg" alt="Комбинезон-олень, вид сзади" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/arny-4.jpg" alt="Плюш и подклад крупно" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/arny-5.jpg" alt="Застёжка на кнопках" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/arny-6.jpg" alt="Пудель в комбинезоне на снегу" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/arny-7.jpg" alt="Пудель в комбинезоне-олене" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-warn">⚠ С оговорками</span><span class="badge soft">🦌 Как шапочка на фото</span></div>
+    <h3>Arnydog, плюшевый комбинезон-олень</h3>
+    <div class="price"><span class="usd">$16,67</span><span class="rub">1 373 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">L</span><span class="dims">шея 29 · грудь 42 · спинка 30 см</span></div>
+    <p class="why">Продавец советует прибавить к меркам 2–3 см. У M горло 26 см, впритык, а спинка 25 см. Для комбинезона с четырьмя лапами это на 8 см короче. У L шея и спинка подходят, но грудь 42 см, на 9 см свободнее.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 4,9 · 1 241 оценка</span></li>
+      <li><span class="k">Цвет</span><span>коричневый, рожки и красный нос</span></li>
+      <li><span class="k">Материал</span><span>полиэстер 50%, хлопок 50%, кнопки</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$16,16 (1 331 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Олень с рожками, как шапочка котика</li><li>Тёплый плюш, подклад из хлопка</li><li>Много отзывов</li></ul></div><div class="minus"><b>Минусы</b><ul><li>В L свободен в груди</li><li>Комбинезон с лапами</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/13257770/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article>
+<article class="card product reveal d3" id="uki">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/uki-1.jpg" alt="Белая кошка в красном свитере с оленями" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/uki-2.jpg" alt="Собака в свитере" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/uki-3.jpg" alt="Свитер с оленями, длина по спинке" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/uki-4.jpg" alt="Свитер сверху и снизу" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/uki-5.jpg" alt="Таблица размеров UKI AIKO" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-warn">⚠ С оговорками</span></div>
+    <h3>UKI AIKO, свитер с оленями</h3>
+    <div class="price"><span class="usd">$6,42</span><span class="rub">529 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">L</span> <span class="sizenote">(если всё же брать)</span><span class="dims">шея 24 · грудь 40 · спинка 42 см</span></div>
+    <p class="why">Горло узкое во всех размерах. У M, который подходит по груди (38 см) и спинке (35 см), обхват шеи 20 см, на 5 см меньше шеи котика. У L горло 24 см, впритык, а спинка 42 см, на 9 см длиннее котика.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 4,9 · 5 021 оценка</span></li>
+      <li><span class="k">Цвет</span><span>красный</span></li>
+      <li><span class="k">Материал</span><span>акрил 100%</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$6,23 (513 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class=plus><b>Плюсы</b><ul><li>Много отзывов</li><li>Белый котик на фото в этом свитере</li></ul></div><div class="minus"><b>Минусы</b><ul><li>Узкое горло</li><li>В L длинный</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/43725536/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article></div></div></section>
+<section id="g-no"><div class="wrap"><h2 class="reveal">Не подойдёт <span class="count">1</span></h2><div class="grid2">
+<article class="card product reveal d1" id="kit">
+  <div class="carousel">
+    <div class="track"><button type="button"><img src="img/kit-1.jpg" alt="Котёнок и шпиц в полосатых свитерах" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/kit-2.jpg" alt="Лямки-фиксаторы для лап" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/kit-3.jpg" alt="Размеры свитера" loading="lazy" onerror="this.closest('button').remove()"></button><button type="button"><img src="img/kit-4.jpg" alt="Свитер спереди и сзади" loading="lazy" onerror="this.closest('button').remove()"></button></div>
+    <span class="zoomhint">Нажмите, чтобы увеличить</span>
+    <button class="cbtn prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <button class="cbtn next" type="button" aria-label="Следующее фото">›</button>
+    <div class="dots"></div>
+  </div>
+  <div class="body">
+    <div class="rank"><span class="badge v-bad">✕ Не подойдёт</span></div>
+    <h3>UKI AIKO, свитер для котят с Дедом Морозом</h3>
+    <div class="price"><span class="usd">$5,39</span><span class="rub">444 ₽</span></div>
+    <div class="sizebox"><span class="lbl">Размер для котика</span><span class="sz">—</span> <span class="sizenote">(есть только XXXS)</span><span class="dims">шея 16 · грудь 24 · спинка 16 см</span></div>
+    <p class="why">Этот свитер шьют только в одном размере, для котят: грудь 24 см, а у котика 33 см.</p>
+    <ul class="facts">
+      <li><span class="k">Оценка</span><span><span class="stars">★</span> 5,0 · 1 оценка</span></li>
+      <li><span class="k">Цвет</span><span>красно-белый</span></li>
+      <li><span class="k">Материал</span><span>акрил 100%</span></li>
+      <li><span class="k">С WB Кошельком</span><span>$5,22 (430 ₽)</span></li>
+    </ul>
+    <div class="pc"><div class="minus"><b>Минусы</b><ul><li>Мал на 9 см в груди</li></ul></div></div>
+    <a class="btn ghost" href="https://www.wildberries.ru/catalog/2299371335/detail.aspx" target="_blank" rel="noopener">Открыть на Wildberries →</a>
+  </div>
+</article></div></div></section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="tablehead">
+      <h2 class="reveal">Все 13 вещей в одной таблице</h2>
+      <img class="sticker" src="img/sticker.jpg" alt="Милый серый котик в розовом свитере" title="Фото: Reba Spike, CC BY 2.0, Wikimedia Commons">
+    </div>
+    <div class="tablewrap reveal d1">
+      <table>
+        <thead><tr><th>Вещь</th><th>Размер</th><th>Мерки размера</th><th>Цена</th><th>Оценка</th><th>Итог</th></tr></thead>
+        <tbody><tr><td><a href="#hood">UKI AIKO, свитер с капюшоном «Звёзды»</a></td><td><b>«31 см по спинке»</b></td><td class="dimcell">шея 28 · грудь 36 · спинка 31 см</td><td>$7,34<span class="sub">605 ₽</span></td><td>4,9<span class="sub">1 288 оценок</span></td><td><span class="pill v-ok">сядет хорошо</span></td></tr><tr><td><a href="#alfa">ALFAKOT, футболка «Гринч»</a></td><td><b>S</b></td><td class="dimcell">шея 26 · живот 34 · длина 32 см (у M: 28 · 38 · 34)</td><td>$8,58<span class="sub">707 ₽</span></td><td>5,0<span class="sub">9 805 оценок</span></td><td><span class="pill v-ok">сядет хорошо</span></td></tr><tr><td><a href="#milo">MiloPets, комбинезон-дракончик</a></td><td><b>M</b></td><td class="dimcell">грудь 40 · спинка 30 см</td><td>$11,47<span class="sub">945 ₽</span></td><td>4,7<span class="sub">3 332 оценки</span></td><td><span class="pill v-ok">сядет хорошо</span></td></tr><tr><td><a href="#tpets">T-Pets, вязаная кофта с косами</a></td><td><b>M</b></td><td class="dimcell">мерки питомца: грудь 31–34 · спинка 30 см</td><td>$5,88<span class="sub">484 ₽</span></td><td>5,0<span class="sub">всего 1 оценка</span></td><td><span class="pill v-ok">сядет хорошо</span></td></tr><tr><td><a href="#bee">Толстовка-пчёлка с капюшоном</a></td><td><b>M</b></td><td class="dimcell">грудь 40 · спинка 30 см · вес питомца 2,5–3 кг</td><td>$3,73<span class="sub">307 ₽</span></td><td>4,9<span class="sub">16 оценок</span></td><td><span class="pill v-ok">сядет хорошо</span></td></tr><tr><td><a href="#pgrey">Pawsy, кардиган с сердцем</a></td><td><b>S</b></td><td class="dimcell">грудь 39 · спинка 28 см</td><td>$15,45<span class="sub">1 273 ₽</span></td><td>5,0<span class="sub">557 оценок</span></td><td><span class="pill v-ok2">короче спинки</span></td></tr><tr><td><a href="#ppeng">Pawsy, свитер с пингвином</a></td><td><b>M</b></td><td class="dimcell">грудь 36 · спинка 25 см (у L: 43 · 29)</td><td>$13,26<span class="sub">1 092 ₽</span></td><td>5,0<span class="sub">2 оценки</span></td><td><span class="pill v-ok2">короче спинки</span></td></tr><tr><td><a href="#pjam">Pawsy, свитер «JAM»</a></td><td><b>M</b></td><td class="dimcell">грудь 36 · спинка 25 см (у L: 43 · 29)</td><td>$13,67<span class="sub">1 126 ₽</span></td><td>5,0<span class="sub">1 оценка</span></td><td><span class="pill v-ok2">короче спинки</span></td></tr><tr><td><a href="#lion">LionPets, футболка «Шерстяной ребёнок»</a></td><td><b>S</b></td><td class="dimcell">мерки питомца: грудь 32–40 · шея 30 · спинка 24 см</td><td>$15,01<span class="sub">1 236 ₽</span></td><td>4,8<span class="sub">27 оценок</span></td><td><span class="pill v-ok2">короче спинки</span></td></tr><tr><td><a href="#xmas">Рождественский свитер с оленями</a></td><td><b>M</b></td><td class="dimcell">мерки питомца: грудь 31–35 · спинка 20–25 см</td><td>$9,59<span class="sub">790 ₽</span></td><td>5,0<span class="sub">5 оценок</span></td><td><span class="pill v-ok2">короче спинки</span></td></tr><tr><td><a href="#arny">Arnydog, плюшевый комбинезон-олень</a></td><td><b>L</b></td><td class="dimcell">шея 29 · грудь 42 · спинка 30 см</td><td>$16,67<span class="sub">1 373 ₽</span></td><td>4,9<span class="sub">1 241 оценка</span></td><td><span class="pill v-warn">с оговорками</span></td></tr><tr><td><a href="#uki">UKI AIKO, свитер с оленями</a></td><td><b>L</b></td><td class="dimcell">шея 24 · грудь 40 · спинка 42 см</td><td>$6,42<span class="sub">529 ₽</span></td><td>4,9<span class="sub">5 021 оценка</span></td><td><span class="pill v-warn">с оговорками</span></td></tr><tr><td><a href="#kit">UKI AIKO, свитер для котят с Дедом Морозом</a></td><td><b>—</b></td><td class="dimcell">шея 16 · грудь 24 · спинка 16 см</td><td>$5,39<span class="sub">444 ₽</span></td><td>5,0<span class="sub">1 оценка</span></td><td><span class="pill v-bad">не подойдёт</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Курс: 1 $ = 82,3692 ₽, официальный курс <a href="https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=01.12.2026" target="_blank" rel="noopener">ЦБ РФ на 01.12.2026</a>.</p>
+    <p>Цены, оценки и наличие размеров взяты со страниц Wildberries 1 декабря 2026 года, регион Москва. Основная цена указана без WB Кошелька. Цены на WB меняются часто, поэтому перед покупкой проверьте их по ссылке.</p>
+    <p>Таблицы размеров взяты из карточек товаров и с картинок продавцов. Фото товаров тоже с Wildberries.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="x" type="button" aria-label="Закрыть">×</button>
+  <button class="lp" type="button" aria-label="Предыдущее">‹</button>
+  <img alt="">
+  <button class="ln" type="button" aria-label="Следующее">›</button>
+  <div class="cnt"></div>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCnt=lb.querySelector('.cnt'), list=[], cur=0, lastFocus=null;
+  function show(){ lbImg.src=list[cur].src; lbImg.alt=list[cur].alt; lbCnt.textContent=(cur+1)+' / '+list.length;
+    lb.querySelector('.lp').style.display=lb.querySelector('.ln').style.display=list.length>1?'':'none'; }
+  function openLb(l,i){ list=l; cur=i; lastFocus=document.activeElement; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; lb.querySelector('.x').focus(); }
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  function step(d){ cur=(cur+d+list.length)%list.length; show(); }
+  lb.querySelector('.x').addEventListener('click',closeLb);
+  lb.querySelector('.lp').addEventListener('click',function(e){e.stopPropagation();step(-1)});
+  lb.querySelector('.ln').addEventListener('click',function(e){e.stopPropagation();step(1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') closeLb(); else if(e.key==='ArrowLeft') step(-1); else if(e.key==='ArrowRight') step(1); });
+
+  document.querySelectorAll('.carousel').forEach(function(c){
+    var track=c.querySelector('.track'), dots=c.querySelector('.dots');
+    function slides(){ return track.children; }
+    function paintDots(){ dots.innerHTML=''; for(var i=0;i<slides().length;i++){ dots.appendChild(document.createElement('span')); } paint(); }
+    function idx(){ return Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); }
+    function paint(){ var k=idx(); [].forEach.call(dots.children,function(d,j){ d.className=j===k?'on':''; }); }
+    function go(d){ var n=slides().length; var k=(idx()+d+n)%n; track.scrollTo({left:k*track.clientWidth,behavior:'smooth'}); }
+    c.querySelector('.prev').addEventListener('click',function(){go(-1)});
+    c.querySelector('.next').addEventListener('click',function(){go(1)});
+    track.addEventListener('scroll',function(){ requestAnimationFrame(paint); },{passive:true});
+    track.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var arr=[].slice.call(slides()), j=arr.indexOf(b);
+      openLb(arr.map(function(s){ var im=s.querySelector('img'); return {src:im.src,alt:im.alt}; }), j);
+    });
+    paintDots();
+    new MutationObserver(paintDots).observe(track,{childList:true});
+  });
+  document.querySelectorAll('img[data-lb]').forEach(function(im){
+    im.addEventListener('click',function(){ openLb([{src:im.src,alt:im.alt}],0); });
+  });
+})();
+</script>
+<script type="module">
+(async () => {
+  try{
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const { animate } = await import("https://cdn.jsdelivr.net/npm/motion@11/+esm");
+    // Только hover/tap-микроанимации; видимость контента от JS не зависит
+    document.querySelectorAll('.btn, .product, .how .card').forEach(el => {
+      const big = el.classList.contains('btn') ? 1.03 : 1.01;
+      el.addEventListener('pointerenter', () => animate(el, { scale: big }, { duration: .2 }));
+      el.addEventListener('pointerleave', () => animate(el, { scale: 1 }, { duration: .2 }));
+      el.addEventListener('pointerdown', () => animate(el, { scale: .98 }, { duration: .1 }));
+      el.addEventListener('pointerup', () => animate(el, { scale: big }, { duration: .15 }));
+    });
+    const st = document.querySelector('.sticker');
+    if (st){
+      st.addEventListener('pointerenter', () => animate(st, { rotate: [-7, 8, -10, 4, -7] }, { duration: .7 }));
+      st.addEventListener('click', () => animate(st, { scale: [1, 1.15, 1], rotate: [-7, 10, -7] }, { duration: .5 }));
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
